@@ -11,7 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Archivo:ital,wght@1,400&display=swap" rel="stylesheet">
 
   <style>
-    :root { color-scheme: light; }
+    :root {
+      color-scheme: light;
+      --container: 1600px;   /* wider than before → content sits closer to the edges */
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     html, body { margin: 0; padding: 0; background: #191714; }
@@ -53,7 +56,7 @@
       --cta-color: #F4F1EC;
     }
     .header-inner {
-      max-width: 1240px;
+      max-width: var(--container);
       margin: 0 auto;
       padding: 0 32px;
       height: 80px;
@@ -89,7 +92,8 @@
     /* ===== Hero ===== */
     .hero {
       position: relative;
-      min-height: 88vh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -107,7 +111,7 @@
     }
     .hero-content {
       position: relative;
-      max-width: 1240px; width: 100%;
+      max-width: var(--container); width: 100%;
       margin: 0 auto;
       padding: 140px 32px 0;
     }
@@ -151,7 +155,7 @@
 
     .facts {
       position: relative;
-      max-width: 1240px; width: 100%;
+      max-width: var(--container); width: 100%;
       margin: 56px auto 0;
       padding: 0 32px 40px;
     }
@@ -185,7 +189,7 @@
 
     /* ===== Sections ===== */
     .intro {
-      max-width: 1240px; margin: 0 auto;
+      max-width: var(--container); margin: 0 auto;
       padding: 110px 32px 90px;
       display: grid;
       grid-template-columns: minmax(240px, 5fr) minmax(300px, 7fr);
@@ -201,7 +205,7 @@
     .intro p + p { margin-top: 18px; }
 
     .section-dark { background: #23201B; color: #F4F1EC; }
-    .section-inner { max-width: 1240px; margin: 0 auto; padding: 100px 32px; }
+    .section-inner { max-width: var(--container); margin: 0 auto; padding: 100px 32px; }
     .kicker {
       margin: 0 0 14px;
       font-size: 13px; font-weight: 600;
@@ -227,7 +231,7 @@
     .service p { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(244,241,236,0.72); text-wrap: pretty; }
 
     /* ===== Projects ===== */
-    .projects { max-width: 1240px; margin: 0 auto; padding: 110px 32px; }
+    .projects { max-width: var(--container); margin: 0 auto; padding: 110px 32px; }
     .projects-head {
       display: flex; flex-wrap: wrap;
       align-items: end; justify-content: space-between;
@@ -302,7 +306,7 @@
 
     .footer-bar { border-top: 1px solid rgba(244,241,236,0.15); }
     .footer-inner {
-      max-width: 1240px; margin: 0 auto;
+      max-width: var(--container); margin: 0 auto;
       padding: 24px 32px;
       display: flex; flex-wrap: wrap;
       justify-content: space-between; gap: 16px;
