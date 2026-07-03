@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>b.a. bau — Bauunternehmung | Massiv, ehrlich, schlüsselfertig bauen</title>
+  <meta name="description" content="b.a. bauunternehmung GmbH & Co. KG aus Mönchengladbach — Generalunternehmer für schlüsselfertigen Massivbau, Neubau und Sanierung am Niederrhein. Von der Beratung bis zur Schlüsselübergabe mit einem Ansprechpartner.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Archivo:ital,wght@1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; background: #191714; }
+
+    body {
+      font-family: 'Archivo', Helvetica, Arial, sans-serif;
+      background: #F4F1EC;
+      color: #23201B;
+      min-width: 320px;
+    }
+
+    a { color: inherit; }
+
+    /* ===== Header ===== */
+    .site-header {
+      --hdr-bg: transparent;
+      --hdr-blur: none;
+      --hdr-border: transparent;
+      --nav-color: rgba(255,255,255,0.9);
+      --cta-bg: rgba(255,255,255,0.12);
+      --cta-border: rgba(255,255,255,0.4);
+      --cta-color: #FFFFFF;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: var(--hdr-bg);
+      -webkit-backdrop-filter: var(--hdr-blur);
+      backdrop-filter: var(--hdr-blur);
+      border-bottom: 1px solid var(--hdr-border);
+      transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    .site-header.scrolled {
+      --hdr-bg: rgba(244,241,236,0.92);
+      --hdr-blur: blur(12px);
+      --hdr-border: rgba(35,32,27,0.1);
+      --nav-color: #555047;
+      --cta-bg: #23201B;
+      --cta-border: #23201B;
+      --cta-color: #F4F1EC;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .logo { display: flex; align-items: center; }
+    .logo img { height: 34px; display: block; }
+    .nav { display: flex; align-items: center; gap: 28px; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--nav-color);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.35s ease, opacity 0.2s ease;
+    }
+    .nav-link:hover { opacity: 0.7; }
+    .nav-cta {
+      text-decoration: none;
+      background: var(--cta-bg);
+      border: 1px solid var(--cta-border);
+      color: var(--cta-color);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-cta:hover { background: #B4552D; border-color: #B4552D; color: #FFF; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #191714;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,17,13,0.92) 0%, rgba(20,17,13,0.45) 45%, rgba(20,17,13,0.25) 100%);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 1240px; width: 100%;
+      margin: 0 auto;
+      padding: 140px 32px 0;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: #E8B491;
+      font-size: 14px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .hero-content h1 {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: clamp(44px, 6.5vw, 88px);
+      line-height: 1.02; font-weight: 750;
+      letter-spacing: -0.025em; font-stretch: 105%;
+      max-width: 15ch; text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 26px 0 0;
+      color: rgba(255,255,255,0.85);
+      font-size: 19px; line-height: 1.6;
+      max-width: 56ch; text-wrap: pretty;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+    .btn { text-decoration: none; border-radius: 999px; transition: background 0.3s ease; }
+    .btn-primary {
+      background: #B4552D; color: #FFF;
+      font-size: 16px; font-weight: 650;
+      padding: 16px 30px;
+    }
+    .btn-primary:hover { background: #C96538; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #FFF;
+      font-size: 16px; font-weight: 600;
+      padding: 16px 30px;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+    .facts {
+      position: relative;
+      max-width: 1240px; width: 100%;
+      margin: 56px auto 0;
+      padding: 0 32px 40px;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .fact {
+      background: rgba(20,17,13,0.55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      padding: 22px 26px;
+    }
+    .fact strong {
+      display: block;
+      color: #FFF;
+      font-size: 26px; font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .fact span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+    }
+
+    /* ===== Sections ===== */
+    .intro {
+      max-width: 1240px; margin: 0 auto;
+      padding: 110px 32px 90px;
+      display: grid;
+      grid-template-columns: minmax(240px, 5fr) minmax(300px, 7fr);
+      gap: 64px; align-items: start;
+    }
+    .intro h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.4vw, 44px);
+      line-height: 1.12; font-weight: 720;
+      letter-spacing: -0.02em; text-wrap: balance;
+    }
+    .intro p { margin: 0; font-size: 18px; line-height: 1.7; color: #443F38; text-wrap: pretty; }
+    .intro p + p { margin-top: 18px; }
+
+    .section-dark { background: #23201B; color: #F4F1EC; }
+    .section-inner { max-width: 1240px; margin: 0 auto; padding: 100px 32px; }
+    .kicker {
+      margin: 0 0 14px;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .kicker.orange { color: #D98D5F; }
+    .kicker.rust { color: #B4552D; }
+
+    .services h2 {
+      margin: 0 0 56px;
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 720; letter-spacing: -0.02em;
+      max-width: 22ch; line-height: 1.12; text-wrap: balance;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+    .service { border-top: 1px solid rgba(244,241,236,0.25); padding-top: 28px; }
+    .service .num { margin: 0 0 12px; font-size: 15px; color: #D98D5F; font-weight: 650; }
+    .service h3 { margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+    .service p { margin: 0; font-size: 16px; line-height: 1.65; color: rgba(244,241,236,0.72); text-wrap: pretty; }
+
+    /* ===== Projects ===== */
+    .projects { max-width: 1240px; margin: 0 auto; padding: 110px 32px; }
+    .projects-head {
+      display: flex; flex-wrap: wrap;
+      align-items: end; justify-content: space-between;
+      gap: 24px; margin-bottom: 48px;
+    }
+    .projects-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 720; letter-spacing: -0.02em; line-height: 1.12;
+    }
+    .projects-head .lede {
+      margin: 0; max-width: 44ch;
+      font-size: 16px; line-height: 1.6; color: #555047; text-wrap: pretty;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .project { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+    .project-img {
+      aspect-ratio: 4 / 3;
+      border-radius: 14px; overflow: hidden;
+      background: #DDD7CD;
+    }
+    .project-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+    }
+    .project:hover .project-img img { transform: scale(1.04); }
+    .project figcaption { display: flex; flex-direction: column; gap: 3px; }
+    .project .title { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .project .meta { font-size: 15px; color: #6B655B; }
+
+    /* ===== Contact ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 56px; align-items: start;
+    }
+    .contact-grid h2 {
+      margin: 0 0 20px;
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 750; letter-spacing: -0.02em;
+      line-height: 1.08; text-wrap: balance;
+    }
+    .contact-lede {
+      margin: 0 0 32px;
+      font-size: 17px; line-height: 1.65;
+      color: rgba(244,241,236,0.72); max-width: 46ch; text-wrap: pretty;
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn-outline-light {
+      border: 1px solid rgba(244,241,236,0.35);
+      color: #F4F1EC;
+      font-size: 16px; font-weight: 600;
+      padding: 16px 30px;
+    }
+    .btn-outline-light:hover { background: rgba(244,241,236,0.1); }
+    .contact-details {
+      display: flex; flex-direction: column; gap: 24px;
+      border-left: 1px solid rgba(244,241,236,0.2);
+      padding-left: 40px;
+    }
+    .contact-details .label {
+      margin: 0 0 6px;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: #D98D5F;
+    }
+    .contact-details p:not(.label) { margin: 0; font-size: 17px; line-height: 1.6; }
+
+    .footer-bar { border-top: 1px solid rgba(244,241,236,0.15); }
+    .footer-inner {
+      max-width: 1240px; margin: 0 auto;
+      padding: 24px 32px;
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 16px;
+      font-size: 14px; color: rgba(244,241,236,0.55);
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: rgba(244,241,236,0.55); text-decoration: none; transition: color 0.2s ease; }
+    .footer-links a:hover { color: #F4F1EC; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 720px) {
+      .nav-link { display: none; }
+      .header-inner { padding: 0 20px; }
+      .hero-content { padding: 120px 20px 0; }
+      .facts { padding: 0 20px 32px; }
+      .intro { padding: 80px 20px 64px; gap: 32px; }
+      .section-inner { padding: 72px 20px; }
+      .projects { padding: 80px 20px; }
+      .footer-inner { padding: 24px 20px; }
+      .contact-details { border-left: none; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="site-header" id="siteHeader" aria-label="Navigation">
+    <div class="header-inner">
+      <a href="#top" class="logo" aria-label="b.a. bau — Startseite">
+        <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=657x10000:format=png/path/sbe925e557ffd235e/image/i8ba0fc5f71e4651b/version/1558110725/image.png" alt="b.a. bau — Bauunternehmung">
+      </a>
+      <nav class="nav">
+        <a href="#leistungen" class="nav-link">Leistungen</a>
+        <a href="#projekte" class="nav-link">Projekte</a>
+        <a href="#unternehmen" class="nav-link">Unternehmen</a>
+        <a href="#kontakt" class="nav-cta">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" class="hero" aria-label="Hero">
+    <img class="hero-img" src="https://image.jimcdn.com/app/cms/image/transf/none/path/sbe925e557ffd235e/backgroundarea/i0b6908b0b29bf71b/version/1558110615/image.jpg" alt="Neubauprojekt von b.a. bau">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="eyebrow">Generalunternehmer · Mönchengladbach</p>
+      <h1>Wir bauen Ihr Haus. Massiv, ehrlich, schlüsselfertig.</h1>
+      <p class="hero-sub">Von der ersten Beratung über Planung und Koordination bis zur Schlüsselübergabe — wir begleiten Sie auf dem Weg zu Ihrem Wunschhaus. Mit einem Ansprechpartner, transparent und zum fairen Preis.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
+        <a href="#projekte" class="btn btn-ghost">Projekte ansehen</a>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="facts-grid">
+        <div class="fact">
+          <strong>Seit 2007</strong>
+          <span>Neubau &amp; Sanierung am Niederrhein</span>
+        </div>
+        <div class="fact">
+          <strong>Massivbauweise</strong>
+          <span>Schlüsselfertig oder in Ausbaustufen</span>
+        </div>
+        <div class="fact">
+          <strong>Ein Partner</strong>
+          <span>Beratung, Planung &amp; Koordination</span>
+        </div>
+        <div class="fact">
+          <strong>02166 – 133 93 90</strong>
+          <span>Unverbindlich &amp; kostenlos beraten lassen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO ===== -->
+  <section id="unternehmen" class="intro" aria-label="Unternehmen">
+    <h2>Das Wunschhaus baut man nur einmal im Leben.</h2>
+    <div>
+      <p>Der Weg bis zur Fertigstellung ist intensiv und lang — dabei brauchen Sie einen kompetenten Partner. Wir bei <strong>b.a. bau</strong> nehmen uns viel Zeit für Sie und planen so lange mit Ihnen, bis das Haus Ihren gesamten Vorstellungen entspricht.</p>
+      <p>Wir bauen auf Sicherheit und Transparenz. So entsteht ein vertrauensvolles Verhältnis zum Bauherrn — die Grundlage für eine erfolgreiche Zusammenarbeit und ein Ergebnis, das überzeugt.</p>
+    </div>
+  </section>
+
+  <!-- ===== LEISTUNGEN ===== -->
+  <section id="leistungen" class="section-dark" aria-label="Leistungen">
+    <div class="section-inner services">
+      <p class="kicker orange">Unser Service</p>
+      <h2>Die einfache, kostengünstige und ehrliche Alternative.</h2>
+      <div class="services-grid">
+        <div class="service">
+          <p class="num">01</p>
+          <h3>Beratung</h3>
+          <p>Kostenlose und unverbindliche Erstberatung zu Grundstück, Budget und Bauweise — telefonisch oder vor Ort.</p>
+        </div>
+        <div class="service">
+          <p class="num">02</p>
+          <h3>Planung &amp; Koordination</h3>
+          <p>Wir planen so lange mit Ihnen, bis alles passt — und koordinieren alle Gewerke zuverlässig über die gesamte Bauzeit.</p>
+        </div>
+        <div class="service">
+          <p class="num">03</p>
+          <h3>Schlüsselfertig bauen</h3>
+          <p>Bungalow, Stadtvilla, Doppelhaushälfte oder frei geplantes Haus — massiv gebaut, schlüsselfertig oder in Ausbaustufen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJEKTE ===== -->
+  <section id="projekte" class="projects" aria-label="Projekte">
+    <div class="projects-head">
+      <div>
+        <p class="kicker rust">Projekte</p>
+        <h2>Handgemacht.</h2>
+      </div>
+      <p class="lede">Ausgewählte Projekte aus unserer Galerie — ob klassisch modern oder sanierter Altbau, für jeden ist etwas dabei.</p>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <!-- ===== CTA / KONTAKT ===== -->
+  <section id="kontakt" class="section-dark" aria-label="Kontakt">
+    <div class="section-inner" style="padding-bottom: 80px;">
+      <div class="contact-grid">
+        <div>
+          <h2>Lassen Sie uns über Ihr Haus sprechen.</h2>
+          <p class="contact-lede">Kostenlose Informationen und Beratung rund um Ihr Bauvorhaben — ganz unverbindlich, telefonisch oder per E-Mail.</p>
+          <div class="contact-actions">
+            <a href="tel:+4921661339390" class="btn btn-primary">02166 – 133 93 90</a>
+            <a href="mailto:info@ba-bauunternehmung.de" class="btn btn-outline-light">E-Mail schreiben</a>
+          </div>
+        </div>
+        <div class="contact-details">
+          <div>
+            <p class="label">Anschrift</p>
+            <p>b.a. bauunternehmung GmbH &amp; Co. KG<br>Brucknerallee 187<br>41236 Mönchengladbach</p>
+          </div>
+          <div>
+            <p class="label">E-Mail</p>
+            <p>info@ba-bauunternehmung.de</p>
+          </div>
+          <div>
+            <p class="label">Region</p>
+            <p>Mönchengladbach, Krefeld, Moers, Willich &amp; Umgebung</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <div class="footer-inner">
+        <span>© 2026 b.a. bauunternehmung GmbH &amp; Co. KG</span>
+        <div class="footer-links">
+          <a href="https://www.ba-bauunternehmung.de/about/">Impressum</a>
+          <a href="https://www.ba-bauunternehmung.de/j/privacy">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ---- Projects data (from the original design) ----
+    const PROJECTS = [
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i9e13210832a3c45c/version/1427376284/image.jpg", title: "Bauvorhaben N., Krefeld", desc: "Neubau eines Einfamilienhauses mit Doppelgarage", year: "2011" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i50e514248eea624b/version/1427393550/image.jpg", title: "Bauvorhaben S., Krefeld", desc: "Neubau eines Stadthauses", year: "2012" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i05642718dc2b7689/version/1427377737/image.jpg", title: "Bauvorhaben S.-C., Krefeld", desc: "Neubau eines Stadthauses", year: "2011" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i64ab122bfd230484/version/1427378826/image.jpg", title: "Bauvorhaben B., Moers", desc: "Neubau zweier Doppelhaushälften", year: "2011" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i726dac02bd9e532d/version/1427380194/image.jpg", title: "Bauvorhaben C., Haan", desc: "Neubau eines Einfamilienhauses mit Einliegerwohnung", year: "2010" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i437e27b5d5856dbc/version/1427388092/image.jpg", title: "Bauvorhaben L., Moers", desc: "Neubau eines Mehrfamilienhauses", year: "2010" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i907b18bcf317bbf6/version/1427381223/image.jpg", title: "Bauvorhaben K., Krefeld", desc: "Sanierung und Anbau an ein Einfamilienhaus", year: "2009" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i7754088facfa10dc/version/1427389265/image.jpg", title: "Bauvorhaben W., Willich", desc: "Neubau eines Einfamilienhauses mit zwei Garagen", year: "2009" },
+      { imgPath: "/app/cms/image/transf/none/path/sbe925e557ffd235e/image/i646cdc5833e75ee8/version/1427391991/image.jpg", title: "Bauvorhaben K., Krefeld", desc: "Neubau eines Einfamilienhauses", year: "2009" }
+    ];
+
+    const grid = document.getElementById("projectsGrid");
+    grid.innerHTML = PROJECTS.map(p => `
+      <figure class="project">
+        <div class="project-img">
+          <img src="https://image.jimcdn.com${p.imgPath}" alt="${p.title}" loading="lazy" decoding="async">
+        </div>
+        <figcaption>
+          <span class="title">${p.title}</span>
+          <span class="meta">${p.desc} · ${p.year}</span>
+        </figcaption>
+      </figure>
+    `).join("");
+
+    // ---- Scroll-driven header state (transparent over hero → solid on scroll) ----
+    const header = document.getElementById("siteHeader");
+    const setScrolled = (v) => header.classList.toggle("scrolled", v);
+
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      setScrolled(y > window.innerHeight * 0.6);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const hero = document.getElementById("top");
+    if (hero && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        const e = entries[0];
+        setScrolled(e.intersectionRatio < 0.35 && e.boundingClientRect.top < 0);
+      }, { threshold: [0, 0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+      io.observe(hero);
+    }
+  </script>
+</body>
+</html>
