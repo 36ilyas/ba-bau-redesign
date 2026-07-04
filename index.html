@@ -6,6 +6,7 @@
   <title>b.a. bau — Bauunternehmung | Massiv, ehrlich, schlüsselfertig bauen</title>
   <meta name="description" content="b.a. bauunternehmung GmbH & Co. KG aus Mönchengladbach — Generalunternehmer für schlüsselfertigen Massivbau, Neubau und Sanierung am Niederrhein. Von der Beratung bis zur Schlüsselübergabe mit einem Ansprechpartner.">
 
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='13' height='10' rx='1' fill='%23B4552D'/%3E%3Crect x='17' y='4' width='13' height='10' rx='1' fill='%23D98D5F'/%3E%3Crect x='9' y='17' width='13' height='10' rx='1' fill='%23B4552D'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Archivo:ital,wght@1,400&display=swap" rel="stylesheet">
@@ -89,6 +90,26 @@
     }
     .nav-cta:hover { background: #B4552D; border-color: #B4552D; color: #FFF; }
 
+    /* Hamburger (mobile only) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      padding: 10px;
+      margin-right: -10px;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--nav-color);
+      transition: transform 0.3s ease, opacity 0.3s ease, background 0.35s ease;
+    }
+    .nav-toggle span + span { margin-top: 6px; }
+    .site-header.menu-open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .site-header.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+    .site-header.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
     /* ===== Hero ===== */
     .hero {
       position: relative;
@@ -161,7 +182,7 @@
     }
     .facts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: 1px;
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.18);
@@ -222,7 +243,7 @@
     }
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 40px;
     }
     .service { border-top: 1px solid rgba(244,241,236,0.25); padding-top: 28px; }
@@ -248,7 +269,7 @@
     }
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 28px;
     }
     .project { margin: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -270,7 +291,7 @@
     /* ===== Contact ===== */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 56px; align-items: start;
     }
     .contact-grid h2 {
@@ -317,16 +338,80 @@
     .footer-links a:hover { color: #F4F1EC; }
 
     /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .intro { grid-template-columns: 1fr; gap: 28px; }
+    }
+
     @media (max-width: 720px) {
-      .nav-link { display: none; }
-      .header-inner { padding: 0 20px; }
-      .hero-content { padding: 120px 20px 0; }
-      .facts { padding: 0 20px 32px; }
-      .intro { padding: 80px 20px 64px; gap: 32px; }
-      .section-inner { padding: 72px 20px; }
-      .projects { padding: 80px 20px; }
-      .footer-inner { padding: 24px 20px; }
+      .header-inner { padding: 0 20px; height: 68px; }
+      .logo img { height: 28px; }
+
+      /* Mobile menu: hamburger + slide-down panel */
+      .nav-toggle { display: block; }
+      .nav {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(25,23,20,0.97);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+        padding: 8px 20px 20px;
+        display: none;
+      }
+      .site-header.menu-open .nav { display: flex; }
+      .site-header.menu-open {
+        --hdr-bg: rgba(25,23,20,0.97);
+        --hdr-blur: blur(12px);
+        --nav-color: rgba(255,255,255,0.9);
+      }
+      .nav-link {
+        display: block;
+        color: rgba(255,255,255,0.9);
+        font-size: 18px;
+        padding: 14px 4px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-cta {
+        margin-top: 16px;
+        text-align: center;
+        background: #B4552D; border-color: #B4552D; color: #FFF;
+        font-size: 16px;
+        padding: 14px 22px;
+      }
+
+      /* Hero */
+      .hero-content { padding: 104px 20px 0; }
+      .hero-content h1 { font-size: clamp(36px, 11vw, 52px); }
+      .hero-sub { font-size: 17px; margin-top: 20px; }
+      .hero-actions { margin-top: 28px; }
+      .hero-actions .btn { flex: 1 1 auto; text-align: center; }
+
+      /* Facts: compact 2-column strip */
+      .facts { padding: 0 20px 28px; margin-top: 40px; }
+      .facts-grid { grid-template-columns: 1fr 1fr; }
+      .fact { padding: 16px 18px; }
+      .fact strong { font-size: 19px; }
+      .fact span { font-size: 13px; }
+
+      /* Sections */
+      .intro { padding: 72px 20px 56px; }
+      .section-inner { padding: 64px 20px; }
+      .projects { padding: 72px 20px; }
+      .services h2 { margin-bottom: 40px; }
+      .services-grid { gap: 28px; }
+
+      /* Contact */
+      .contact-grid { gap: 40px; }
       .contact-details { border-left: none; padding-left: 0; }
+      .contact-actions .btn { flex: 1 1 auto; text-align: center; }
+      .footer-inner { padding: 20px; }
+    }
+
+    @media (max-width: 380px) {
+      .facts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -338,7 +423,10 @@
       <a href="#top" class="logo" aria-label="b.a. bau — Startseite">
         <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=657x10000:format=png/path/sbe925e557ffd235e/image/i8ba0fc5f71e4651b/version/1558110725/image.png" alt="b.a. bau — Bauunternehmung">
       </a>
-      <nav class="nav">
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="siteNav">
         <a href="#leistungen" class="nav-link">Leistungen</a>
         <a href="#projekte" class="nav-link">Projekte</a>
         <a href="#unternehmen" class="nav-link">Unternehmen</a>
@@ -496,6 +584,22 @@
         </figcaption>
       </figure>
     `).join("");
+
+    // ---- Mobile menu toggle ----
+    const toggle = document.getElementById("navToggle");
+    const headerEl = document.getElementById("siteHeader");
+    toggle.addEventListener("click", () => {
+      const open = headerEl.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    });
+    // Close the menu when a link is tapped
+    document.querySelectorAll("#siteNav a").forEach(a =>
+      a.addEventListener("click", () => {
+        headerEl.classList.remove("menu-open");
+        toggle.setAttribute("aria-expanded", "false");
+      })
+    );
 
     // ---- Scroll-driven header state (transparent over hero → solid on scroll) ----
     const header = document.getElementById("siteHeader");
